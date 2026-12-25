@@ -1,35 +1,56 @@
-class Solution {
-    Node deleteNode(Node head, int key) {
-        if (head == null) return null;
+/* Structure of Linked List Node
+class Node {
+    int data;
+    Node next;
 
-        // Case 1: Only 1 node in the list
-        if (head.next == head) {
-            return (head.data == key) ? null : head;
-        }
-
-        // Case 2: Deleting the head node
-        if (head.data == key) {
-            Node tail = head;
-            while (tail.next != head) { // Find the last node by reference
-                tail = tail.next;
-            }
-            tail.next = head.next; // Point tail to the new head
-            return head.next;      // Return the new head
-        }
-
-        // Case 3: Deleting a middle or last node
-        Node prev = head;
-        Node curr = head.next;
-
-        while (curr != head) {
-            if (curr.data == key) {
-                prev.next = curr.next;
-                break;
-            }
-            prev = curr;
-            curr = curr.next;
-        }
-
-        return head;
+    Node(int x) {
+        data = x;
+        next = null;
     }
+}
+*/
+
+class Solution {
+  Node deleteNode(Node head, int key) {
+    // code here
+    if (head == null) return head;
+     
+    if (head.next == null && head.data == key) {
+      return null;
+    }
+    Node temp = head;
+    Node prev = null;
+    while (temp.next != head) {
+      prev = temp;
+      temp = temp.next;
+    }
+    temp.next = null;
+    if (head.data == key) {
+      head = head.next;
+      temp.next = head;
+      return head;
+    }
+    if (temp.data == key) {
+      prev.next = head;
+      return head;
+    }
+    
+    Node curr = head.next;
+    prev = head;
+    while (curr != null) {
+
+      if (curr.data == key) {
+        prev.next = prev.next.next;
+        temp.next=head;
+        return head;
+      } 
+      else {
+        prev = curr;
+        curr = curr.next;
+        
+      }
+    }
+    temp.next=head;
+    return head;
+  }
 }
